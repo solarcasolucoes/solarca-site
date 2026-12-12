@@ -11,9 +11,15 @@
   var send = d.getElementById('pd-send'), review = d.getElementById('pd-review'), start = d.getElementById('pd-start');
   var summary = d.getElementById('pd-summary'), edit = d.getElementById('pd-edit');
   var cur = 0, sentAt = 0;
-  var names = { automacao:'Automação residencial / casa inteligente',cftv:'CFTV / câmeras',acesso:'Controle de acesso / fechaduras digitais',wifi:'Wi-Fi / redes / cabeamento',monitoramento:'Monitoramento de caixas d’água, cisternas e bombas',infra:'Projetos / infraestrutura tecnológica',orientacao:'Ainda não sei — quero orientação da Solarca' };
-  // Textos contextuais para monitoramento; sem prometer recursos não confirmados.
+  var names = { autonomia:'Autonomia, acessibilidade e segurança em casa',automacao:'Automação residencial / casa inteligente',cftv:'CFTV / câmeras',acesso:'Controle de acesso / fechaduras digitais',wifi:'Wi-Fi / redes / cabeamento',monitoramento:'Monitoramento de caixas d’água, cisternas e bombas',infra:'Projetos / infraestrutura tecnológica',orientacao:'Ainda não sei — quero orientação da Solarca' };
+  // Descrições dos perfis por assunto.
   var profileDescriptions = {
+    autonomia: {
+      'Essencial': 'Priorizar os ajustes que mais ajudam na rotina de quem mora no imóvel.',
+      'Integrada': 'Combinar comandos, sensores e alertas conforme os ambientes e as necessidades.',
+      'Alto padrão': 'Planejar os recursos em vários ambientes, com comandos e alertas ajustados à rotina.',
+      'Ainda não sei — quero orientação da Solarca.': 'Avaliar com a Solarca quais ajustes fariam diferença no dia a dia.'
+    },
     monitoramento: {
       'Essencial': 'Acompanhamento das necessidades prioritárias do reservatório ou das bombas, com possibilidade de evolução após avaliação técnica.',
       'Integrada': 'Planejamento para integrar o acompanhamento de reservatórios e bombas à operação existente, conforme viabilidade técnica.',
@@ -41,6 +47,9 @@
   try { origin = new URLSearchParams(w.location.search).get('servico') || ''; } catch(e) {}
   origin = ALIASES[origin] || origin;
   if (!names[origin]) origin = '';
+  if (origin === 'autonomia') {
+    form.querySelector('input[name="service"][value="monitoramento"]').closest('label').remove();
+  }
   function ev(name, data) { var obj={event:name}; for(var k in data) obj[k]=data[k]; if(S.push) S.push(S.base ? S.base(obj) : obj); }
   function selected() { var n=form.querySelector('input[name="service"]:checked');return n?n.value:''; }
   function active() {
