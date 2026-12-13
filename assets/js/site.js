@@ -1,7 +1,7 @@
 
 (function () {
   'use strict';
-  var CFG = { gtmId: '', wa: '5524992823284' };
+  var CFG = { gtmId: 'GTM-WLRJ88JN', wa: '5524992823284' };
   var w = window, d = document;
   w.dataLayer = w.dataLayer || [];
   function push(o) { try { w.dataLayer.push(o); } catch (e) {} }

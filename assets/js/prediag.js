@@ -11,9 +11,15 @@
   var send = d.getElementById('pd-send'), review = d.getElementById('pd-review'), start = d.getElementById('pd-start');
   var summary = d.getElementById('pd-summary'), edit = d.getElementById('pd-edit');
   var cur = 0, sentAt = 0;
-  var names = { autonomia:'Autonomia, acessibilidade e segurança em casa',automacao:'Automação residencial / casa inteligente',cftv:'CFTV / câmeras',acesso:'Controle de acesso / fechaduras digitais',wifi:'Wi-Fi / redes / cabeamento',monitoramento:'Monitoramento de caixas d’água, cisternas e bombas',infra:'Projetos / infraestrutura tecnológica',orientacao:'Ainda não sei — quero orientação da Solarca' };
+  var names = { recarga:"Recarga veicular", autonomia:'Autonomia, acessibilidade e segurança em casa',automacao:'Automação residencial / casa inteligente',cftv:'CFTV / câmeras',acesso:'Controle de acesso / fechaduras digitais',wifi:'Wi-Fi / redes / cabeamento',monitoramento:'Monitoramento de caixas d’água, cisternas e bombas',infra:'Projetos / infraestrutura tecnológica',orientacao:'Ainda não sei — quero orientação da Solarca' };
   // Descrições dos perfis por assunto.
   var profileDescriptions = {
+    recarga: {
+      'Essencial': 'Avaliar as necessidades imediatas da instalação.',
+      'Integrada': 'Planejar a recarga em conjunto com a infraestrutura do imóvel.',
+      'Alto padrão': 'Considerar a demanda atual e a possibilidade de ampliação.',
+      'Ainda não sei — quero orientação da Solarca.': 'Definir o escopo depois de avaliar a vaga e a rotina de uso.'
+    },
     autonomia: {
       'Essencial': 'Priorizar os ajustes que mais ajudam na rotina de quem mora no imóvel.',
       'Integrada': 'Combinar comandos, sensores e alertas conforme os ambientes e as necessidades.',
@@ -98,9 +104,10 @@
       var value=val(f);if(value){var title=f.querySelector('.pd-step-title');result.push(title.textContent+':',value,'');}
     });
     var perfil=fields.filter(function(x){return x.getAttribute('data-field')==='perfil';})[0];
-    result.push('Perfil de solução: '+(val(perfil)||'Ainda não definido'));
+    if(active().indexOf(perfil)!==-1)result.push('Perfil de solução: '+(val(perfil)||'Ainda não definido'));
     result.push('','Gostaria de continuar o diagnóstico.');
-    result.push('', 'Origem: Site Solarca — Pré-diagnóstico.');
+    var source = S.origin ? S.origin().trim() : 'Origem: Site Solarca';
+    result.push('', 'Canal: Pré-diagnóstico pelo site.', source);
     return result.join('\n');
   }
   function finish(){
